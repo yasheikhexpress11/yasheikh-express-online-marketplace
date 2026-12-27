@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YASHEIKH EXPRESS — Online Marketplace | Maiduguri &amp; Borno State</title>
+  <meta name="theme-color" content="#0A3678" />
+  <style>
+    :root {
+      --navy: #0A3678;
+      --navy-dark: #06234F;
+      --orange: #F37A16;
+      --orange-hover: #D9680B;
+      --paper: #F7F8FA;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --success: #15803D;
+      --danger: #B91C1C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Header & Branding */
+    header {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--orange);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-orange { background: var(--orange); color: #FFFFFF; }
+    .btn-orange:hover { background: var(--orange-hover); }
+    .btn-navy { background: var(--navy); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-navy:hover { background: var(--navy-dark); }
+    .btn-outline { background: #FFFFFF; color: var(--navy); border: 1.5px solid var(--navy); }
+    .btn-outline:hover { background: #EFF6FF; }
+    .btn-success { background: var(--success); color: #FFFFFF; }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+
+    main { max-width: 1200px; width: 100%; margin: 0 auto; padding: 1.25rem 1rem 5rem; }
+    section { margin-bottom: 1.75rem; }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(10, 54, 120, 0.05);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .section-head h2 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 2px solid var(--orange);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero { grid-template-columns: 1.5fr 1fr; padding: 2rem; }
+    }
+    .hero h1 { font-size: 1.65rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .hero p { color: #E2E8F0; font-size: 0.95rem; margin-bottom: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    /* Category Bar & Explorer */
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+    .cat-chip {
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .cat-chip.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+    .explorer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .explorer-row input, .explorer-row select {
+      padding: 0.5rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      flex: 1 1 200px;
+    }
+
+    /* Listings Grid */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .listing-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .listing-thumb {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: var(--navy);
+      display: block;
+    }
+    .listing-body { padding: 0.9rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .badge-cat { background: #DBEAFE; color: var(--navy); }
+    .badge-sold { background: #FEE2E2; color: var(--danger); margin-left: 0.3rem; }
+    .badge-ok { background: #DCFCE7; color: var(--success); }
+    .badge-warn { background: #FEF3C7; color: #92400E; }
+    .price-tag { color: var(--orange); font-weight: 900; font-size: 1.05rem; margin: 0.25rem 0; }
+    .listing-actions {
+      padding: 0 0.9rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* Clean Launch Empty State */
+    .clean-launch-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #F8FAFC;
+      border: 2px dashed var(--navy);
+      border-radius: 10px;
+    }
+    .clean-launch-box svg { max-width: 140px; height: auto; margin: 0 auto 0.75rem; display: block; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Token Card */
+    .token-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #134E9E 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 2px solid var(--orange);
+    }
+    .token-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(255,255,255,0.12);
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin: 0.6rem 0;
+      display: inline-block;
+    }
+
+    /* Forms & Inputs */
+    .form-group { margin-bottom: 0.75rem; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .form-group textarea { min-height: 70px; resize: vertical; }
+
+    /* Chat & Log Box */
+    .chat-box {
+      height: 220px;
+      overflow-y: auto;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.85rem;
+    }
+    .chat-msg {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+    .chat-msg.admin-reply {
+      border-left: 3px solid var(--orange);
+      background: #FFF7ED;
+    }
+    .chat-meta { font-size: 0.72rem; color: var(--muted); font-weight: 700; margin-bottom: 0.2rem; }
+
+    /* Floating Chat Bubble (Bottom Right) */
+    .chat-bubble-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      padding: 0.75rem 1.1rem;
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 18px rgba(10, 54, 120, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .chat-bubble-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      width: min(340px, calc(100vw - 36px));
+      background: #FFFFFF;
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-bubble-panel.open { display: flex; }
+    .chat-bubble-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 0.6rem;
+    }
+    .tab-btn {
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #FFFFFF;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.25rem;
+      border: 2px solid var(--navy);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid #E2E8F0;
+    }
+    .modal-head h3 { color: var(--navy); font-size: 1.05rem; font-weight: 800; }
+
+    .status-banner {
+      background: #FFF7ED;
+      border-left: 4px solid var(--orange);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      color: var(--ink);
+    }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .pill {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    footer {
+      background: var(--navy-dark);
+      color: #E2E8F0;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      border-top: 4px solid var(--orange);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .credit-line {
+      color: #FDBA74;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OFFICIAL HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-box">
+        <div id="headerLogoSlot"></div>
+        <div>
+          <div class="brand-title">YASHEIKH EXPRESS</div>
+          <div class="brand-sub">ONLINE MARKETPLACE</div>
+        </div>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <button type="button" class="btn btn-navy btn-sm" onclick="openModal('authModal')">Register / Google / Gmail</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="openModal('agentModal')">Apply as Agent</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="openAdminGate()">Admin Room</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="installPwa()">Install App</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & TOKEN CARD -->
+    <section class="hero">
+      <div>
+        <div class="brand-sub" style="margin-bottom:0.35rem;">MAIDUGURI &amp; BORNO STATE</div>
+        <h1>Real Estate, Land, Rentals, Vehicles &amp; Electronics</h1>
+        <p>
+          Buy, sell, rent, pay in installments, or invest with <strong>Yasheikh Express</strong> across Old &amp; New GRA, Polo, Pompomari, Bulumkutu, and all of Borno State.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-orange" onclick="document.getElementById('explorerSection').scrollIntoView({behavior:'smooth'})">Explore Listings</button>
+          <a class="btn btn-outline" href="https://wa.me/2348107041096?text=Hello%20Yasheikh%20Express%2C%20I%20want%20to%20invest%20in%20the%2040%25%20share." target="_blank" rel="noopener">I Want To Invest</a>
+          <button type="button" class="btn btn-navy" onclick="openModal('authModal')">Join / Connect Google</button>
+        </div>
+      </div>
+      <div class="token-card">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--orange);font-weight:800;">Token Card Access</div>
+        <div style="font-size:1.25rem;font-weight:900;margin-top:0.2rem;">YasheikhExpress Token</div>
+        <div style="font-size:0.85rem;color:#E2E8F0;">Supply: 1,000,000,000 (1 Billion) &bull; Price: ₦1,000 / Token</div>
+        <div class="token-num" id="tokenCardNumber">YSX-TOKEN-0001-NG</div>
+        <p style="font-size:0.8rem;color:#CBD5E1;margin-bottom:0.75rem;">
+          Only Admin can issue/sell tokens from the Admin Room. Holding a token unlocks verified access.
+        </p>
+        <a class="btn btn-orange btn-sm" href="https://wa.me/2348107041096?text=Hello%20Admin%2C%20I%20want%20to%20buy%20YasheikhExpress%20Token%20at%20N1%2C000%20each." target="_blank" rel="noopener">Request Token from Admin</a>
+      </div>
+    </section>
+
+    <!-- CLEAN LAUNCH EXPLORER -->
+    <section id="explorerSection" class="card">
+      <div class="section-head">
+        <h2>Act Explorer Browser &amp; Listings</h2>
+        <span id="listingCountBadge" class="pill">0 Shown (0 Total)</span>
+      </div>
+
+      <div class="cat-bar" role="group" aria-label="Listing Categories">
+        <button type="button" class="cat-chip active" data-cat="All" onclick="setCategory('All', this)">All</button>
+        <button type="button" class="cat-chip" data-cat="Land" onclick="setCategory('Land', this)">Land</button>
+        <button type="button" class="cat-chip" data-cat="Houses for Sale" onclick="setCategory('Houses for Sale', this)">Houses for Sale</button>
+        <button type="button" class="cat-chip" data-cat="Houses for Rent" onclick="setCategory('Houses for Rent', this)">Houses for Rent</button>
+        <button type="button" class="cat-chip" data-cat="Vehicles" onclick="setCategory('Vehicles', this)">Vehicles</button>
+        <button type="button" class="cat-chip" data-cat="Electronics / Mobile" onclick="setCategory('Electronics / Mobile', this)">Electronics / Mobile</button>
+      </div>
+
+      <div class="explorer-row">
+        <input type="text" id="searchInput" placeholder="Search by location (Old GRA, Polo, Pompomari...) or title..." oninput="renderListings()" />
+        <select id="statusFilter" onchange="renderListings()">
+          <option value="all">All Statuses</option>
+          <option value="available">Available Only</option>
+          <option value="SOLD">SOLD Only</option>
+        </select>
+        <button type="button" class="btn btn-outline btn-sm" onclick="requestGpsLocation()">Use My GPS Location</button>
+      </div>
+
+      <div id="listingsContainer"></div>
+    </section>
+
+    <!-- WALLETS, INSTALLMENTS & RENT / 40% INVESTMENT / CLOUD SYNC READY -->
+    <section class="grid-3">
+      <div class="card">
+        <div class="section-head"><h2>Wallets &amp; Rent / Installments</h2></div>
+        <p style="font-size:0.88rem;margin-bottom:0.6rem;">
+          <strong>Opay Wallet:</strong> <code>8107041096</code><br />
+          <strong>Moniepoint Wallet:</strong> <code>8107041096</code>
+        </p>
+        <form onsubmit="handlePaymentSubmit(event)">
+          <div class="form-group">
+            <label for="payType">Payment Type</label>
+            <select id="payType">
+              <option value="Pay in Parts (Land / House)">Pay in Parts (Land / House Installment)</option>
+              <option value="Rent Payment to Landlord">Rent Payment to Landlord</option>
+              <option value="Token / Service Payment">Token / Service Payment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="payPayer">Payer Name &amp; Phone</label>
+            <input type="text" id="payPayer" required placeholder="e.g. Amina Bello - 080..." />
+          </div>
+          <div class="form-group">
+            <label for="payAmount">Amount (₦) &amp; Wallet Used</label>
+            <input type="text" id="payAmount" required placeholder="e.g. ₦250,000 via Opay 8107041096" />
+          </div>
+          <div class="form-group">
+            <label for="payReceiptFile">Attach Payment Receipt (Optional)</label>
+            <input type="file" id="payReceiptFile" accept="image/*,.pdf" />
+          </div>
+          <button type="submit" class="btn btn-orange" style="width:100%;justify-content:center;">Submit Payment Notice</button>
+        </form>
+        <div id="payStatus" class="status-banner" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2>40% Investment Share</h2></div>
+        <p style="font-size:0.88rem;margin-bottom:0.75rem;">
+          Up to <strong>40% share</strong> in Yasheikh Express is open for investors interested in real estate and marketplace growth across Maiduguri and Borno State.
+        </p>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.9rem;">
+          Contact Admin <strong>Mustapha Bukar Galtimari</strong> directly for share terms, equity allocation, and profit-sharing details.
+        </p>
+        <a class="btn btn-orange" style="width:100%;justify-content:center;margin-bottom:0.6rem;" href="https://wa.me/2348107041096?text=Assalamu%20Alaikum%20Mustapha%2C%20I%20want%20to%20invest%20in%20the%2040%25%20share%20of%20Yasheikh%20Express." target="_blank" rel="noopener">I Want To Invest (WhatsApp)</a>
+        <button type="button" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="openModal('agentModal')">Apply to Become an Agent</button>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h2>Cloud Sync &amp; Storage Ready</h2></div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.65rem;">
+          Currently running in instant <strong>Local Save</strong> mode so everything works immediately offline and across refreshes. Ready to connect to <strong>Firebase</strong>, <strong>Netlify DB</strong>, or <strong>Vercel</strong> for real-time cross-device sync.
+        </p>
+        <div class="pill-list">
+          <span class="pill">Firebase Ready</span>
+          <span class="pill">Netlify DB Ready</span>
+          <span class="pill">Vercel Ready</span>
+          <span class="pill">PWA Installable</span>
+        </div>
+        <div class="status-banner" style="margin-top:0.75rem;">
+          <strong>Clean Launch Active:</strong> Only Admin can post or delete listings in the Explorer.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT, FOUNDER BIO, GOOGLE MAPS & SOCIALS -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="section-head"><h2>About Yasheikh Express &amp; Founder</h2></div>
+        <p style="font-size:0.88rem;margin-bottom:0.6rem;">
+          Serving individuals, families, landlords, tenants, and investors across <strong>Old &amp; New GRA, Polo, Pompomari, Bulumkutu</strong>, and Borno State—property buying/selling, house rentals, land sales, vehicles, and mobile electronics.
+        </p>
+        <p style="font-size:0.88rem;margin-bottom:0.6rem;">
+          <strong>Founder / Admin:</strong> Mustapha Bukar (Mustapha Bukar Galtimari), BSc (Hons) in Accounting, University of Maiduguri; resident of Galtimari Village, Galtimari Lawanti, Maiduguri, Borno State.
+        </p>
+        <p style="font-size:0.85rem;color:var(--muted);">
+          <strong>Contact:</strong> yasheikhexpress@gmail.com &bull; 08107041096, 09122772006
+        </p>
+        <div class="pill-list">
+          <span class="pill">Borno State Govt</span>
+          <span class="pill">Opay</span>
+          <span class="pill">Moniepoint</span>
+          <span class="pill">SmartCash</span>
+          <span class="pill">MoMo</span>
+          <span class="pill">PalmPay</span>
+          <span class="pill">Bondex &bull; Sidra &bull; RUBI &bull; CPEN</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Maiduguri &amp; Borno State Map</h2>
+          <span id="gpsReadout" class="pill">GPS: Not enabled</span>
+        </div>
+        <iframe
+          title="Maiduguri Borno State Google Map"
+          width="100%"
+          height="220"
+          style="border:1.5px solid var(--border);border-radius:8px;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Maiduguri,Borno,Nigeria&output=embed">
+        </iframe>
+        <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyInviteLink()">Copy Invitation Link</button>
+          <a class="btn btn-outline btn-sm" href="https://chat.whatsapp.com/Ef6MbWn2aPWDXlWYk5xUEO?s=cl&p=a&iam=2" target="_blank" rel="noopener">WhatsApp Group</a>
+          <a class="btn btn-outline btn-sm" href="https://facebook.com/groups/1520648093364692/" target="_blank" rel="noopener">Facebook Group</a>
+          <a class="btn btn-outline btn-sm" href="https://www.tiktok.com/@yasheikh.express?_r=1&_t=ZS-9C974Jryqdl" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>YASHEIKH EXPRESS — ONLINE MARKETPLACE</strong> &bull; Maiduguri &amp; Borno State, Nigeria &bull; Email: yasheikhexpress@gmail.com &bull; Tel/WhatsApp: 08107041096, 09122772006
+      </div>
+      <div class="credit-line">
+        Website created &amp; powered by Mustapha Bukar Galtimari / Yasheikh Express
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CHAT BUBBLE (BOTTOM RIGHT) -->
+  <button type="button" class="chat-bubble-btn" onclick="toggleChatBubble()" aria-label="Chat with Admin">
+    Chat Admin <span id="bubbleUnreadBadge" class="pill" style="background:#FFFFFF;color:var(--navy);padding:0.1rem 0.45rem;">1</span>
+  </button>
+  <div class="chat-bubble-panel" id="chatBubblePanel" role="dialog" aria-label="Live Chat with Admin">
+    <div class="chat-bubble-head">
+      <span>Live Chat with Admin</span>
+      <button type="button" class="btn btn-orange btn-sm" style="padding:0.15rem 0.45rem;" onclick="toggleChatBubble()">X</button>
+    </div>
+    <div style="padding:0.65rem;">
+      <div class="chat-box" id="chatBox" style="height:210px;"></div>
+      <form onsubmit="sendUserChatMessage(event)" style="display:flex;gap:0.35rem;margin-bottom:0.45rem;">
+        <input type="text" id="chatInput" placeholder="Message Admin..." required style="flex:1;padding:0.4rem 0.55rem;border:1.5px solid var(--border);border-radius:6px;font-size:0.84rem;" />
+        <button type="submit" class="btn btn-navy btn-sm">Send</button>
+      </form>
+      <div style="display:flex;gap:0.35rem;">
+        <button type="button" class="btn btn-orange btn-sm" style="flex:1;justify-content:center;" onclick="startVoiceCall()">Voice Call</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="stopVoiceCall()">End</button>
+      </div>
+      <div id="voiceStatus" style="font-size:0.75rem;color:var(--muted);margin-top:0.35rem;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: REGISTRATION (GOOGLE / FACEBOOK / GMAIL) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Register / Connect with Google, Facebook or Gmail</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('authModal')">Close</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.9rem;">
+        <button type="button" class="btn btn-orange btn-sm" onclick="socialLogin('Google')">Connect with Google</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="socialLogin('Facebook')">Connect with Facebook</button>
+      </div>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Phone Number</label>
+          <input type="tel" id="regPhone" required placeholder="080... / 081..." />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Gmail / Email Address (Saved &amp; Sent to Admin)</label>
+          <input type="email" id="regEmail" required placeholder="yourname@gmail.com" />
+        </div>
+        <button type="submit" class="btn btn-orange" style="width:100%;justify-content:center;">Save Registration &amp; Notify Admin</button>
+      </form>
+      <div id="authNotice" class="status-banner" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AGENT APPLICATION -->
+  <div class="modal-backdrop" id="agentModal" role="dialog" aria-modal="true" aria-labelledby="agentModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="agentModalTitle">Apply to Become an Agent</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('agentModal')">Close</button>
+      </div>
+      <form onsubmit="handleAgentApply(event)">
+        <div class="form-group">
+          <label for="agentName">Full Name</label>
+          <input type="text" id="agentName" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="agentPhone">Phone &amp; WhatsApp Number</label>
+          <input type="tel" id="agentPhone" required placeholder="0810... / 0912..." />
+        </div>
+        <div class="form-group">
+          <label for="agentArea">Operating Area in Maiduguri / Borno State</label>
+          <input type="text" id="agentArea" required placeholder="e.g. New GRA, Polo, Pompomari, Bulumkutu" />
+        </div>
+        <div class="form-group">
+          <label for="agentNotes">Experience &amp; Notes</label>
+          <textarea id="agentNotes" placeholder="Share real estate, vehicle, or sales experience..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-orange" style="width:100%;justify-content:center;">Submit Agent Application</button>
+      </form>
+      <div id="agentNotice" class="status-banner" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADMIN PASSWORD GATE -->
+  <div class="modal-backdrop" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="adminAuthTitle">Admin Room Login</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('adminAuthModal')">Close</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="adminPassInput">Admin Password</label>
+          <input type="password" id="adminPassInput" required placeholder="Enter Admin Password" />
+        </div>
+        <button type="submit" class="btn btn-navy" style="width:100%;justify-content:center;">Unlock Admin Room</button>
+      </form>
+      <div id="adminAuthErr" class="status-banner" style="display:none;border-left-color:var(--danger);background:#FEF2F2;">
+        Incorrect password. Access denied.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADMIN ROOM DASHBOARD -->
+  <div class="modal-backdrop" id="adminRoomModal" role="dialog" aria-modal="true" aria-labelledby="adminRoomTitle">
+    <div class="modal-panel" style="max-width:780px;">
+      <div class="modal-head">
+        <h3 id="adminRoomTitle">Yasheikh Express Admin Room</h3>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="adminLogout()">Lock Admin</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="closeModal('adminRoomModal')">Close</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Admin Room Sections">
+        <button type="button" class="tab-btn active" onclick="switchAdminTab('panePost', this)">Post Listing</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('paneChatBubble', this)">Admin Chat Bubble</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('paneUsers', this)">User Registrations</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('panePayments', this)">Payment Notices</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('paneAgents', this)">Agent Applications</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('paneTokens', this)">Issue Tokens</button>
+        <button type="button" class="tab-btn" onclick="switchAdminTab('paneCloud', this)">Cloud DB Config</button>
+      </div>
+
+      <!-- TAB 1: ADMIN POST LISTING -->
+      <div class="admin-pane active" id="panePost">
+        <form onsubmit="handleAdminCreateListing(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="upCat">Category</label>
+              <select id="upCat">
+                <option value="Land">Land</option>
+                <option value="Houses for Sale">Houses for Sale</option>
+                <option value="Houses for Rent">Houses for Rent</option>
+                <option value="Vehicles">Vehicles</option>
+                <option value="Electronics / Mobile">Electronics / Mobile</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="upPrice">Price (₦)</label>
+              <input type="text" id="upPrice" required placeholder="e.g. ₦4,500,000" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="upTitle">Title</label>
+              <input type="text" id="upTitle" required placeholder="e.g. 2 Plots at Old GRA Maiduguri" />
+            </div>
+            <div class="form-group">
+              <label for="upLoc">Location</label>
+              <input type="text" id="upLoc" required placeholder="e.g. Old GRA, Maiduguri" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="upPhotos">Photos (Up to 24 high-resolution photos — Save &amp; display immediately)</label>
+            <input type="file" id="upPhotos" accept="image/*" multiple />
+          </div>
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
+              <label for="upDesc" style="margin:0;">Description</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="generateAiDescription()">AI Description Generator</button>
+            </div>
+            <textarea id="upDesc" required placeholder="Enter details or click AI Description Generator..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="upSocialTarget">Also Share To Social Media</label>
+            <select id="upSocialTarget">
+              <option value="none">Website Explorer Only</option>
+              <option value="whatsapp">WhatsApp Group</option>
+              <option value="facebook">Facebook Group</option>
+              <option value="tiktok">TikTok (@yasheikh.express)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-orange" style="width:100%;justify-content:center;">Save &amp; Publish Listing to Website Top</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: ADMIN CHAT BUBBLE (DIRECT REPLY TO WEBSITE CHAT BUBBLE) -->
+      <div class="admin-pane" id="paneChatBubble">
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.5rem;">
+          Connected directly to the website's bottom-right <strong>Chat Admin</strong> bubble. Replies appear immediately in the user's chat bubble.
+        </p>
+        <div class="chat-box" id="adminBubbleThread" style="height:210px;"></div>
+        <form onsubmit="sendAdminBubbleReply(event)" style="display:flex;gap:0.45rem;">
+          <input type="text" id="adminBubbleReplyInput" placeholder="Write a direct reply to the user's chat bubble..." required style="flex:1;padding:0.5rem 0.65rem;border:1.5px solid var(--border);border-radius:6px;" />
+          <button type="submit" class="btn btn-orange btn-sm">Reply to Bubble</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('chatBubblePanel').classList.add('open')">Open Bubble</button>
+        </form>
+      </div>
+
+      <!-- TAB 3: USER REGISTRATIONS (ACCEPT / REJECT) -->
+      <div class="admin-pane" id="paneUsers">
+        <div id="adminUsersList"></div>
+      </div>
+
+      <!-- TAB 4: PAYMENT NOTICES -->
+      <div class="admin-pane" id="panePayments">
+        <div id="adminPaymentsList"></div>
+      </div>
+
+      <!-- TAB 5: AGENT APPLICATIONS (ACCEPT / REJECT) -->
+      <div class="admin-pane" id="paneAgents">
+        <div id="adminAgentsList"></div>
+      </div>
+
+      <!-- TAB 6: ISSUE TOKENS -->
+      <div class="admin-pane" id="paneTokens">
+        <div class="form-group">
+          <label for="newTokenInput">Issue Token Card Number (Total Supply: 1,000,000,000 &bull; ₦1,000 each)</label>
+          <div style="display:flex;gap:0.5rem;">
+            <input type="text" id="newTokenInput" placeholder="e.g. YSX-TOKEN-0002-NG" />
+            <button type="button" class="btn btn-orange btn-sm" onclick="issueTokenNumber()">Issue Token</button>
+          </div>
+        </div>
+        <div id="adminTokenLog" class="chat-box" style="height:140px;"></div>
+      </div>
+
+      <!-- TAB 7: FIREBASE / NETLIFY / VERCEL CLOUD DB SPACE -->
+      <div class="admin-pane" id="paneCloud">
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.65rem;">
+          Paste your Firebase / Netlify DB / Vercel endpoint JSON configuration below to prepare permanent cross-device sync. Currently saving locally for immediate use.
+        </p>
+        <div class="form-group">
+          <label for="cloudConfigInput">Cloud Config JSON (Optional)</label>
+          <textarea id="cloudConfigInput" placeholder='{"provider":"firebase","projectId":"your-project-id","apiKey":"..."}'></textarea>
+        </div>
+        <button type="button" class="btn btn-navy btn-sm" onclick="saveCloudConfig()">Save Cloud Config</button>
+        <div id="cloudConfigStatus" class="status-banner" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: LISTING DETAIL & 24-PHOTO GALLERY -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-panel" style="max-width:660px;">
+      <div class="modal-head">
+        <h3 id="detailTitle">Listing Details</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('detailModal')">Close</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING TOAST / FEEDBACK BANNER (NO alert() OR confirm()) -->
+  <div id="appToast" role="status" aria-live="polite" style="position:fixed;left:18px;bottom:18px;z-index:120;max-width:340px;background:#06234F;color:#FFFFFF;border:2px solid #F37A16;border-radius:8px;padding:0.65rem 0.9rem;font-size:0.84rem;font-weight:700;box-shadow:0 8px 20px rgba(15,23,42,0.28);display:none;"></div>
+
+  <script>
+    /**
+     * Yasheikh Express — Single-File Client Application
+     * Handles clean-launch explorer filtering, Admin Room (Musta23@),
+     * direct Admin Chat Bubble messaging, token issuance, registrations,
+     * payment notices, agent applications, and local persistence.
+     */
+    const ADMIN_PASS = "Musta23@";
+    const ADMIN_EMAIL = "yasheikhexpress@gmail.com";
+    const SOCIAL_URLS = {
+      whatsapp: "https://chat.whatsapp.com/Ef6MbWn2aPWDXlWYk5xUEO?s=cl&p=a&iam=2",
+      facebook: "https://facebook.com/groups/1520648093364692/",
+      tiktok: "https://www.tiktok.com/@yasheikh.express?_r=1&_t=ZS-9C974Jryqdl"
+    };
+
+    const KEYS = {
+      listings: "ysx_listings_v2",
+      users: "ysx_users_v2",
+      payments: "ysx_payments_v2",
+      agents: "ysx_agents_v2",
+      chat: "ysx_chat_v2",
+      token: "ysx_token_v2",
+      tokenLog: "ysx_token_log_v2",
+      cloud: "ysx_cloud_config_v2"
+    };
+
+    let activeCategory = "All";
+    let isAdminUnlocked = false;
+    let localStream = null;
+    let toastTimer = null;
+
+    /**
+     * Shows a non-blocking status notification instead of window.alert().
+     */
+    function showToast(message) {
+      const el = document.getElementById("appToast");
+      if (!el) return;
+      el.textContent = message;
+      el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 3600);
+    }
+
+    /**
+     * Returns the official inline SVG brand emblem for Yasheikh Express.
+     */
+    function getOfficialLogoSvg() {
+      return `
+        <svg width="46" height="46" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Yasheikh Express Official Logo">
+          <rect width="120" height="120" rx="14" fill="#0A3678"/>
+          <circle cx="60" cy="54" r="36" fill="none" stroke="#F37A16" stroke-width="5"/>
+          <polygon points="34,18 48,18 60,40 72,18 86,18 66,52 54,52" fill="#F37A16"/>
+          <rect x="44" y="52" width="32" height="24" rx="4" fill="#F37A16"/>
+          <path d="M51,52 C51,44 69,44 69,52" fill="none" stroke="#0A3678" stroke-width="3.5"/>
+          <path d="M20,84 L34,84 L38,79 L48,79 L51,84 L54,84 L54,88 L20,88 Z" fill="#F37A16"/>
+          <polygon points="60,76 70,84 68,84 68,90 52,90 52,84 50,84" fill="#F37A16"/>
+          <rect x="78" y="75" width="12" height="18" rx="2" fill="#F37A16"/>
+          <circle cx="84" cy="90" r="1.3" fill="#0A3678"/>
+          <rect x="12" y="96" width="96" height="18" rx="3" fill="#06234F" stroke="#F37A16" stroke-width="1.5"/>
+          <text x="60" y="108" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="900" font-family="Arial, sans-serif">YASHEIKH EXPRESS</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Safely reads JSON state from localStorage with fallback.
+     */
+    function loadState(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        console.error("Failed reading storage key:", key, err);
+        return fallback;
+      }
+    }
+
+    /**
+     * Safely persists JSON state to localStorage.
+     */
+    function saveState(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (err) {
+        console.error("Failed saving storage key:", key, err);
+        showToast("Storage limit reached; try fewer or smaller photos.");
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function toggleChatBubble() {
+      const panel = document.getElementById("chatBubblePanel");
+      if (!panel) return;
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) {
+        document.getElementById("bubbleUnreadBadge").textContent = "0";
+      }
+    }
+
+    function openAdminGate() {
+      if (isAdminUnlocked) {
+        renderAdminDashboard();
+        openModal("adminRoomModal");
+      } else {
+        openModal("adminAuthModal");
+      }
+    }
+
+    function adminLogout() {
+      isAdminUnlocked = false;
+      closeModal("adminRoomModal");
+      renderListings();
+      showToast("Admin Room locked.");
+    }
+
+    function switchAdminTab(paneId, btn) {
+      document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const targetPane = document.getElementById(paneId);
+      if (targetPane) targetPane.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function setCategory(cat, el) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderListings();
+    }
+
+    /**
+     * Renders the Act Explorer Browser.
+     * Starts empty with only the official logo until Admin posts listings.
+     * Hides Mark SOLD and Delete controls unless Admin is unlocked.
+     */
+    function renderListings() {
+      const listings = loadState(KEYS.listings, []);
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("statusFilter").value;
+
+      const filtered = listings.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchStatus =
+          statusFilter === "all" ||
+          (statusFilter === "SOLD" && item.sold) ||
+          (statusFilter === "available" && !item.sold);
+        const hay = `${item.title} ${item.location} ${item.category} ${item.description}`.toLowerCase();
+        return matchCat && matchStatus && (!query || hay.includes(query));
+      });
+
+      document.getElementById("listingCountBadge").textContent = `${filtered.length} Shown (${listings.length} Total)`;
+
+      const container = document.getElementById("listingsContainer");
+      if (listings.length === 0) {
+        container.innerHTML = `
+          <div class="clean-launch-box">
+            ${getOfficialLogoSvg()}
+            <h3 style="color:var(--navy);font-weight:800;margin-bottom:0.35rem;">Yasheikh Express — Clean Launch</h3>
+            <p style="font-size:0.88rem;color:var(--muted);max-width:520px;margin:0 auto;">
+              No stock or placeholder listings. Only the official Yasheikh Express logo is shown until Admin posts a listing from the Admin Room.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted);padding:1rem 0;">No listings match your current filter.</p>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="listings-grid">` + filtered.map(item => {
+        const thumb = (item.photos && item.photos[0]) ? item.photos[0] : "";
+        const thumbHtml = thumb
+          ? `<img class="listing-thumb" src="${thumb}" alt="${escapeHtml(item.title)}" />`
+          : `<div class="listing-thumb" style="display:flex;align-items:center;justify-content:center;">${getOfficialLogoSvg()}</div>`;
+
+        const adminControls = isAdminUnlocked
+          ? `
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSold('${item.id}')">${item.sold ? "Unmark SOLD" : "Mark SOLD"}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteListing('${item.id}')">Delete</button>
+          `
+          : "";
+
+        return `
+          <article class="listing-card">
+            <div>
+              ${thumbHtml}
+              <div class="listing-body">
+                <span class="badge badge-cat">${escapeHtml(item.category)}</span>
+                ${item.sold ? `<span class="badge badge-sold">SOLD</span>` : ""}
+                <h3 style="font-size:1rem;font-weight:800;color:var(--navy);">${escapeHtml(item.title)}</h3>
+                <div class="price-tag">${escapeHtml(item.price)}</div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.4rem;">Location: ${escapeHtml(item.location)} &bull; ${item.photos ? item.photos.length : 0} photo(s)</div>
+                <p style="font-size:0.84rem;color:var(--ink);">${escapeHtml(item.description)}</p>
+              </div>
+            </div>
+            <div class="listing-actions">
+              <button type="button" class="btn btn-orange btn-sm" onclick="openListingDetail('${item.id}')">View / Chat to Buy</button>
+              ${adminControls}
+            </div>
+          </article>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    /**
+     * Converts selected image files (up to maxCount) into data URLs using FileReader.
+     */
+    function readFilesAsDataUrls(fileList, maxCount = 24) {
+      const files = Array.from(fileList || []).slice(0, maxCount);
+      return Promise.all(files.map(file => new Promise(resolve => {
+        try {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        } catch {
+          resolve(null);
+        }
+      }))).then(arr => arr.filter(Boolean));
+    }
+
+    function generateAiDescription() {
+      const cat = document.getElementById("upCat").value;
+      const title = document.getElementById("upTitle").value.trim() || "Verified Listing";
+      const price = document.getElementById("upPrice").value.trim() || "Negotiable";
+      const loc = document.getElementById("upLoc").value.trim() || "Maiduguri, Borno State";
+      document.getElementById("upDesc").value =
+        `${title} in ${loc} (${cat}). Listed at ${price}. Available through Yasheikh Express with direct buyer/seller chat and inspection in Maiduguri & Borno State.`;
+    }
+
+    async function handleAdminCreateListing(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const photos = await readFilesAsDataUrls(document.getElementById("upPhotos").files, 24);
+      const newItem = {
+        id: "lst_" + Date.now(),
+        category: document.getElementById("upCat").value,
+        title: document.getElementById("upTitle").value.trim(),
+        price: document.getElementById("upPrice").value.trim(),
+        location: document.getElementById("upLoc").value.trim(),
+        description: document.getElementById("upDesc").value.trim(),
+        photos,
+        sold: false,
+        createdAt: new Date().toLocaleString()
+      };
+
+      const listings = loadState(KEYS.listings, []);
+      listings.unshift(newItem);
+      saveState(KEYS.listings, listings);
+      renderListings();
+
+      const socialTarget = document.getElementById("upSocialTarget").value;
+      e.target.reset();
+      if (SOCIAL_URLS[socialTarget]) {
+        window.open(SOCIAL_URLS[socialTarget], "_blank", "noopener");
+      }
+      showToast("Listing saved and published to the Explorer!");
+    }
+
+    function toggleSold(id) {
+      if (!isAdminUnlocked) return;
+      const listings = loadState(KEYS.listings, []);
+      const idx = listings.findIndex(x => x.id === id);
+      if (idx > -1) {
+        listings[idx].sold = !listings[idx].sold;
+        saveState(KEYS.listings, listings);
+        renderListings();
+      }
+    }
+
+    function deleteListing(id) {
+      if (!isAdminUnlocked) return;
+      const listings = loadState(KEYS.listings, []).filter(x => x.id !== id);
+      saveState(KEYS.listings, listings);
+      renderListings();
+      showToast("Listing removed.");
+    }
+
+    function openListingDetail(id) {
+      const item = loadState(KEYS.listings, []).find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("detailTitle").textContent = item.title;
+      const galleryHtml = (item.photos && item.photos.length)
+        ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.5rem;margin-bottom:0.85rem;">` +
+          item.photos.map(src => `<img src="${src}" alt="${escapeHtml(item.title)}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />`).join("") +
+          `</div>`
+        : `<p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem;">No photos attached.</p>`;
+
+      document.getElementById("detailBody").innerHTML = `
+        ${galleryHtml}
+        <div class="price-tag">${escapeHtml(item.price)} ${item.sold ? '<span class="badge badge-sold">SOLD</span>' : ""}</div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;">${escapeHtml(item.category)} &bull; ${escapeHtml(item.location)}</p>
+        <p style="font-size:0.9rem;margin-bottom:1rem;">${escapeHtml(item.description)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a class="btn btn-orange btn-sm" href="https://wa.me/2348107041096?text=${encodeURIComponent("Hello Yasheikh Express, I want to chat about: " + item.title + " (" + item.price + ")")}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <button type="button" class="btn btn-navy btn-sm" onclick="closeModal('detailModal');document.getElementById('chatBubblePanel').classList.add('open');">Chat Admin Now</button>
+        </div>
+      `;
+      openModal("detailModal");
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const user = {
+        id: "usr_" + Date.now(),
+        provider: "Gmail / Form",
+        name: document.getElementById("regName").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        status: "Pending",
+        time: new Date().toLocaleString()
+      };
+      const users = loadState(KEYS.users, []);
+      users.unshift(user);
+      saveState(KEYS.users, users);
+
+      const box = document.getElementById("authNotice");
+      box.style.display = "block";
+      box.innerHTML = `Registration saved for <strong>${escapeHtml(user.email)}</strong>! Pending Admin review. <a href="mailto:${ADMIN_EMAIL}?subject=New%20Gmail%20Registration&body=${encodeURIComponent(user.name + " | " + user.phone + " | " + user.email)}">Notify ${ADMIN_EMAIL}</a>`;
+      e.target.reset();
+      renderAdminDashboard();
+    }
+
+    function socialLogin(provider) {
+      const users = loadState(KEYS.users, []);
+      users.unshift({
+        id: "usr_" + Date.now(),
+        provider,
+        name: `${provider} User`,
+        phone: "Pending",
+        email: `connected-via-${provider.toLowerCase()}`,
+        status: "Pending",
+        time: new Date().toLocaleString()
+      });
+      saveState(KEYS.users, users);
+      const box = document.getElementById("authNotice");
+      box.style.display = "block";
+      box.innerHTML = `<strong>${escapeHtml(provider)}</strong> connection saved and sent to Admin Room (${ADMIN_EMAIL}).`;
+      renderAdminDashboard();
+    }
+
+    function updateUserStatus(id, status) {
+      const users = loadState(KEYS.users, []);
+      const idx = users.findIndex(u => u.id === id);
+      if (idx > -1) {
+        users[idx].status = status;
+        saveState(KEYS.users, users);
+        renderAdminDashboard();
+      }
+    }
+
+    function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const file = document.getElementById("payReceiptFile").files[0];
+      const payment = {
+        id: "pay_" + Date.now(),
+        type: document.getElementById("payType").value,
+        payer: document.getElementById("payPayer").value.trim(),
+        amount: document.getElementById("payAmount").value.trim(),
+        receipt: file ? file.name : "None",
+        time: new Date().toLocaleString()
+      };
+      const payments = loadState(KEYS.payments, []);
+      payments.unshift(payment);
+      saveState(KEYS.payments, payments);
+
+      const box = document.getElementById("payStatus");
+      box.style.display = "block";
+      box.innerHTML = `Payment notice saved for Admin Room! <a href="mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(payment.type)}&body=${encodeURIComponent(payment.payer + " - " + payment.amount)}">Email Receipt</a>`;
+      e.target.reset();
+      renderAdminDashboard();
+    }
+
+    function handleAgentApply(e) {
+      e.preventDefault();
+      const agent = {
+        id: "agt_" + Date.now(),
+        name: document.getElementById("agentName").value.trim(),
+        phone: document.getElementById("agentPhone").value.trim(),
+        area: document.getElementById("agentArea").value.trim(),
+        notes: document.getElementById("agentNotes").value.trim(),
+        status: "Pending",
+        time: new Date().toLocaleString()
+      };
+      const agents = loadState(KEYS.agents, []);
+      agents.unshift(agent);
+      saveState(KEYS.agents, agents);
+
+      const box = document.getElementById("agentNotice");
+      box.style.display = "block";
+      box.innerHTML = `Application submitted for <strong>${escapeHtml(agent.name)}</strong>! Sent to Admin Room.`;
+      e.target.reset();
+      renderAdminDashboard();
+    }
+
+    function updateAgentStatus(id, status) {
+      const agents = loadState(KEYS.agents, []);
+      const idx = agents.findIndex(a => a.id === id);
+      if (idx > -1) {
+        agents[idx].status = status;
+        saveState(KEYS.agents, agents);
+        renderAdminDashboard();
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("adminAuthErr").style.display = "none";
+        closeModal("adminAuthModal");
+        renderListings();
+        renderAdminDashboard();
+        openModal("adminRoomModal");
+      } else {
+        document.getElementById("adminAuthErr").style.display = "block";
+      }
+    }
+
+    function renderAdminDashboard() {
+      const msgs = loadState(KEYS.chat, []);
+      const bubbleThread = document.getElementById("adminBubbleThread");
+      if (bubbleThread) {
+        bubbleThread.innerHTML = msgs.length === 0
+          ? `<p style="color:var(--muted);">No chat bubble messages yet.</p>`
+          : msgs.map(m => `
+            <div class="chat-msg ${m.sender === 'Admin' ? 'admin-reply' : ''}">
+              <div class="chat-meta">${escapeHtml(m.sender)} &bull; ${escapeHtml(m.time)}</div>
+              <div>${escapeHtml(m.text)}</div>
+            </div>
+          `).join("");
+      }
+
+      const users = loadState(KEYS.users, []);
+      document.getElementById("adminUsersList").innerHTML = users.length === 0
+        ? `<p style="color:var(--muted);">No user registrations yet.</p>`
+        : users.map(u => `
+          <div class="chat-msg">
+            <div class="chat-meta">${escapeHtml(u.provider)} &bull; ${escapeHtml(u.time)} &bull; <span class="badge ${u.status === 'Accepted' ? 'badge-ok' : (u.status === 'Rejected' ? 'badge-sold' : 'badge-warn')}">${escapeHtml(u.status)}</span></div>
+            <div style="margin-bottom:0.35rem;"><strong>${escapeHtml(u.name)}</strong> — ${escapeHtml(u.email)} (${escapeHtml(u.phone)})</div>
+            <div style="display:flex;gap:0.35rem;">
+              <button type="button" class="btn btn-success btn-sm" onclick="updateUserStatus('${u.id}','Accepted')">Accept</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="updateUserStatus('${u.id}','Rejected')">Reject</button>
+            </div>
+          </div>
+        `).join("");
+
+      const payments = loadState(KEYS.payments, []);
+      document.getElementById("adminPaymentsList").innerHTML = payments.length === 0
+        ? `<p style="color:var(--muted);">No payment notices yet.</p>`
+        : payments.map(p => `
+          <div class="chat-msg">
+            <div class="chat-meta">${escapeHtml(p.type)} &bull; ${escapeHtml(p.time)}</div>
+            <div><strong>${escapeHtml(p.payer)}</strong> — ${escapeHtml(p.amount)} (Receipt: ${escapeHtml(p.receipt)})</div>
+          </div>
+        `).join("");
+
+      const agents = loadState(KEYS.agents, []);
+      document.getElementById("adminAgentsList").innerHTML = agents.length === 0
+        ? `<p style="color:var(--muted);">No agent applications yet.</p>`
+        : agents.map(a => `
+          <div class="chat-msg">
+            <div class="chat-meta">${escapeHtml(a.time)} &bull; <span class="badge ${a.status === 'Accepted' ? 'badge-ok' : (a.status === 'Rejected' ? 'badge-sold' : 'badge-warn')}">${escapeHtml(a.status)}</span></div>
+            <div style="margin-bottom:0.35rem;"><strong>${escapeHtml(a.name)}</strong> (${escapeHtml(a.phone)}) — Area: ${escapeHtml(a.area)}<br/>${escapeHtml(a.notes || '')}</div>
+            <div style="display:flex;gap:0.35rem;">
+              <button type="button" class="btn btn-success btn-sm" onclick="updateAgentStatus('${a.id}','Accepted')">Accept</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="updateAgentStatus('${a.id}','Rejected')">Reject</button>
+            </div>
+          </div>
+        `).join("");
+
+      const tlog = loadState(KEYS.tokenLog, []);
+      document.getElementById("adminTokenLog").innerHTML = tlog.length === 0
+        ? `<p style="color:var(--muted);">No tokens issued yet.</p>`
+        : tlog.map(t => `<div class="chat-msg"><div class="chat-meta">${escapeHtml(t.time)}</div><div>Issued: <strong>${escapeHtml(t.num)}</strong></div></div>`).join("");
+    }
+
+    function issueTokenNumber() {
+      const val = document.getElementById("newTokenInput").value.trim();
+      if (!val) return;
+      saveState(KEYS.token, val);
+      document.getElementById("tokenCardNumber").textContent = val;
+      const tlog = loadState(KEYS.tokenLog, []);
+      tlog.unshift({ num: val, time: new Date().toLocaleString() });
+      saveState(KEYS.tokenLog, tlog);
+      document.getElementById("newTokenInput").value = "";
+      renderAdminDashboard();
+      showToast(`Token ${val} issued.`);
+    }
+
+    function saveCloudConfig() {
+      const val = document.getElementById("cloudConfigInput").value.trim();
+      saveState(KEYS.cloud, val);
+      const st = document.getElementById("cloudConfigStatus");
+      st.style.display = "block";
+      st.textContent = "Cloud configuration saved locally. Connect your Firebase/Netlify/Vercel backend SDK to enable multi-device sync.";
+    }
+
+    function renderChat() {
+      const msgs = loadState(KEYS.chat, [
+        { sender: "Yasheikh Express", text: "Welcome! Tap here anytime to chat directly with Admin.", time: "System" }
+      ]);
+      document.getElementById("chatBox").innerHTML = msgs.map(m => `
+        <div class="chat-msg ${m.sender === 'Admin' ? 'admin-reply' : ''}">
+          <div class="chat-meta">${escapeHtml(m.sender)} &bull; ${escapeHtml(m.time)}</div>
+          <div>${escapeHtml(m.text)}</div>
+        </div>
+      `).join("");
+      const bubbleThread = document.getElementById("adminBubbleThread");
+      if (bubbleThread) {
+        bubbleThread.innerHTML = msgs.map(m => `
+          <div class="chat-msg ${m.sender === 'Admin' ? 'admin-reply' : ''}">
+            <div class="chat-meta">${escapeHtml(m.sender)} &bull; ${escapeHtml(m.time)}</div>
+            <div>${escapeHtml(m.text)}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function sendUserChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const msgs = loadState(KEYS.chat, []);
+      msgs.push({ sender: "User", text, time: new Date().toLocaleTimeString() });
+      saveState(KEYS.chat, msgs);
+      input.value = "";
+      renderChat();
+    }
+
+    function sendAdminBubbleReply(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      const input = document.getElementById("adminBubbleReplyInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const msgs = loadState(KEYS.chat, []);
+      msgs.push({ sender: "Admin", text, time: new Date().toLocaleTimeString() });
+      saveState(KEYS.chat, msgs);
+      input.value = "";
+      renderChat();
+      const panel = document.getElementById("chatBubblePanel");
+      if (!panel.classList.contains("open")) {
+        const badge = document.getElementById("bubbleUnreadBadge");
+        badge.textContent = String((parseInt(badge.textContent, 10) || 0) + 1);
+      }
+      showToast("Reply sent to user chat bubble.");
+    }
+
+    async function startVoiceCall() {
+      const st = document.getElementById("voiceStatus");
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        st.textContent = "Microphone connected (WebRTC).";
+      } catch {
+        st.textContent = "Allow microphone permission to use voice call.";
+      }
+    }
+
+    function stopVoiceCall() {
+      if (localStream) {
+        localStream.getTracks().forEach(t => t.stop());
+        localStream = null;
+      }
+      document.getElementById("voiceStatus").textContent = "Call ended.";
+    }
+
+    function requestGpsLocation() {
+      if (!navigator.geolocation) {
+        showToast("GPS not supported on this device.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        p => {
+          document.getElementById("gpsReadout").textContent = `GPS: ${p.coords.latitude.toFixed(3)}, ${p.coords.longitude.toFixed(3)}`;
+          showToast("GPS coordinates updated.");
+        },
+        () => {
+          document.getElementById("gpsReadout").textContent = "GPS: Denied";
+          showToast("Location permission denied.");
+        }
+      );
+    }
+
+    function copyInviteLink() {
+      const url = `${window.location.origin}${window.location.pathname}?ref=yasheikh-admin`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => copyFallback(url));
+        } else {
+          copyFallback(url);
+        }
+      } catch {
+        copyFallback(url);
+      }
+      showToast("Invitation link copied: " + url);
+    }
+
+    function copyFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function installPwa() {
+      showToast("Open your browser menu (Chrome, Google, or Opera) and tap 'Add to Home screen' to install Yasheikh Express.");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initialize UI on load
+    document.getElementById("headerLogoSlot").innerHTML = getOfficialLogoSvg();
+    document.getElementById("tokenCardNumber").textContent = loadState(KEYS.token, "YSX-TOKEN-0001-NG");
+    document.getElementById("cloudConfigInput").value = loadState(KEYS.cloud, "");
+    renderListings();
+    renderChat();
+  </script>
+</body>
+</html>

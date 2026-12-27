@@ -1,0 +1,450 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Listing",
+      "description": "Marketplace listing posted by Admin in Yasheikh Express.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "price": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "photos": { "type": "array", "description": "Bounded array of compressed listing preview data URLs." },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "brand": { "type": "string", "maxLength": 80 },
+        "sizes": { "type": "array", "description": "Available fashion sizes." },
+        "colors": { "type": "array", "description": "Available fashion colors." },
+        "assignedAgentUid": { "type": "string", "maxLength": 128 },
+        "assignedAgentName": { "type": "string", "maxLength": 120 },
+        "postedByRole": { "type": "string", "enum": ["Admin", "Agent"] },
+        "sold": { "type": "boolean" },
+        "renewedAt": { "type": "string", "format": "date-time" },
+        "expiryDays": { "type": "number" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "price", "location", "description", "sold", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "UserRegistration": {
+      "title": "UserRegistration",
+      "description": "Marketplace user registration record containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "provider", "name", "phone", "email", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentNotice": {
+      "title": "PaymentNotice",
+      "description": "Installment, rent, or token payment notice submitted by a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "payer": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amount": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "receipt": { "type": "string", "maxLength": 200 },
+        "receiptUrl": { "type": "string", "maxLength": 1000 },
+        "receiptData": { "type": "string", "maxLength": 120000 },
+        "receiptMime": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "type", "payer", "amount", "receipt", "createdAt"]
+    },
+    "AgentApplication": {
+      "title": "AgentApplication",
+      "description": "Agent onboarding application containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "area", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct message between user and Admin in the floating Chat Admin bubble.",
+      "type": "object",
+      "properties": {
+        "sessionUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["User", "Admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionUid", "authorUid", "sender", "text", "createdAt"]
+    },
+    "TokenRecord": {
+      "title": "TokenRecord",
+      "description": "YasheikhExpress Token issuance entry managed by Admin.",
+      "type": "object",
+      "properties": {
+        "num": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "issuedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["num", "issuedByUid", "createdAt"]
+    },
+    "FavoriteRecord": {
+      "title": "FavoriteRecord",
+      "description": "Saved listing bookmark scoped to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "price": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "listingId", "title", "price", "category", "location", "createdAt"]
+    },
+    "InquiryRecord": {
+      "title": "InquiryRecord",
+      "description": "Buyer listing inquiry scoped to buyer owner, assigned agent, and Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listingTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "listingPrice": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "selectedVariant": { "type": "string", "maxLength": 120 },
+        "channel": { "type": "string", "enum": ["WhatsApp", "Admin Chat", "Form"] },
+        "note": { "type": "string", "maxLength": 1000 },
+        "assignedAgentUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Open", "Responded", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "listingId", "listingTitle", "listingPrice", "channel", "note", "status", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin role assignment.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "ApprovedAgent": {
+      "title": "ApprovedAgent",
+      "description": "Admin-verified agent RBAC record enabling agent listing posts and client messaging.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "approvedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "area", "approvedByUid", "createdAt"]
+    },
+    "AgentChatMessage": {
+      "title": "AgentChatMessage",
+      "description": "Client-to-Agent direct message scoped to client, assigned agent, and Admin.",
+      "type": "object",
+      "properties": {
+        "agentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "clientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 160 },
+        "senderRole": { "type": "string", "enum": ["Client", "Agent", "Admin"] },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agentUid", "clientUid", "listingId", "listingTitle", "senderRole", "senderName", "text", "createdAt"]
+    },
+    "AgentActivity": {
+      "title": "AgentActivity",
+      "description": "Immutable activity audit log entry for Admin Room supervision.",
+      "type": "object",
+      "properties": {
+        "agentUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agentUid", "agentName", "action", "summary", "createdAt"]
+    },
+    "ListingDocument": {
+      "title": "ListingDocument",
+      "description": "Property title deed, C of O, R of O, survey plan, or legal paper attached to a listing.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 160 },
+        "docType": { "type": "string", "maxLength": 80 },
+        "refNumber": { "type": "string", "maxLength": 120 },
+        "issuingAuthority": { "type": "string", "maxLength": 120 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "fileData": { "type": "string", "maxLength": 120000 },
+        "fileMime": { "type": "string", "maxLength": 100 },
+        "uploadedByUid": { "type": "string", "maxLength": 128 },
+        "uploadedByRole": { "type": "string", "enum": ["Admin", "Agent"] },
+        "status": { "type": "string", "enum": ["Pending", "Verified", "Rejected"] },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "listingTitle", "docType", "refNumber", "issuingAuthority", "fileName", "uploadedByUid", "uploadedByRole", "status", "reviewNote", "createdAt"]
+    },
+    "PriceOffer": {
+      "title": "PriceOffer",
+      "description": "Formal price offer and counter-offer negotiation record between buyer and seller/agent.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 160 },
+        "listingPrice": { "type": "string", "maxLength": 60 },
+        "listingLocation": { "type": "string", "maxLength": 160 },
+        "agentUid": { "type": "string", "maxLength": 128 },
+        "agentName": { "type": "string", "maxLength": 120 },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "buyerPhone": { "type": "string", "maxLength": 40 },
+        "offerAmountNgn": { "type": "number" },
+        "counterAmountNgn": { "type": "number" },
+        "paymentPlan": { "type": "string", "enum": ["Outright", "Installment", "Rent"] },
+        "note": { "type": "string", "maxLength": 800 },
+        "responseNote": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Pending", "Countered", "Accepted", "Rejected", "Withdrawn"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "listingTitle", "listingPrice", "listingLocation", "buyerUid", "buyerName", "buyerPhone", "offerAmountNgn", "paymentPlan", "note", "status", "createdAt"]
+    },
+    "AgreementRecord": {
+      "title": "AgreementRecord",
+      "description": "Generated tenancy/lease agreement, land sale contract, or payment handover receipt.",
+      "type": "object",
+      "properties": {
+        "templateType": { "type": "string" },
+        "refCode": { "type": "string", "maxLength": 80 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 160 },
+        "propertyLocation": { "type": "string", "maxLength": 160 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "sellerPhone": { "type": "string", "maxLength": 40 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "buyerPhone": { "type": "string", "maxLength": 40 },
+        "grossAmountNgn": { "type": "number" },
+        "commissionRatePct": { "type": "number" },
+        "commissionAmountNgn": { "type": "number" },
+        "paidAmountNgn": { "type": "number" },
+        "cautionFeeNgn": { "type": "number" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "rentCycle": { "type": "string", "enum": ["Monthly", "Annual"] },
+        "titleRef": { "type": "string", "maxLength": 120 },
+        "terms": { "type": "string", "maxLength": 4000 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByRole": { "type": "string", "enum": ["Admin", "Agent"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["templateType", "refCode", "propertyTitle", "propertyLocation", "sellerName", "sellerPhone", "buyerName", "buyerPhone", "grossAmountNgn", "commissionRatePct", "commissionAmountNgn", "paidAmountNgn", "startDate", "terms", "createdByUid", "createdByRole", "createdAt"]
+    },
+    "CommissionPayout": {
+      "title": "CommissionPayout",
+      "description": "Agent commission payout ledger entry managed by Admin.",
+      "type": "object",
+      "properties": {
+        "agentUid": { "type": "string", "maxLength": 128 },
+        "agentName": { "type": "string", "maxLength": 120 },
+        "amountNgn": { "type": "number" },
+        "method": { "type": "string", "maxLength": 60 },
+        "accountInfo": { "type": "string", "maxLength": 160 },
+        "reference": { "type": "string", "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Pending", "Paid"] },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agentUid", "agentName", "amountNgn", "method", "accountInfo", "reference", "note", "status", "recordedByUid", "createdAt"]
+    },
+    "OwnerSubmission": {
+      "title": "OwnerSubmission",
+      "description": "Property listing draft submitted by a regular homeowner, landlord, or seller for Admin review.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "ownerPhone": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 160 },
+        "price": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "titleNote": { "type": "string", "maxLength": 400 },
+        "photos": { "type": "array" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "ownerPhone", "category", "title", "price", "location", "description", "titleNote", "status", "adminNote", "createdAt"]
+    },
+    "DealMilestone": {
+      "title": "DealMilestone",
+      "description": "Step-by-step escrow and handover milestone tracker for a marketplace transaction.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 160 },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "buyerPhone": { "type": "string", "maxLength": 40 },
+        "agentUid": { "type": "string", "maxLength": 128 },
+        "agentName": { "type": "string", "maxLength": 120 },
+        "agreedAmountNgn": { "type": "number" },
+        "stage": { "type": "string", "enum": ["Offer Accepted", "Deposit Paid", "Title Verified", "Keys/Deed Handed Over", "Completed"] },
+        "note": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingTitle", "buyerUid", "buyerName", "buyerPhone", "agreedAmountNgn", "stage", "note", "createdAt"]
+    },
+    "DisputeTicket": {
+      "title": "DisputeTicket",
+      "description": "Formal dispute resolution ticket opened by a user and managed by Admin.",
+      "type": "object",
+      "properties": {
+        "dealId": { "type": "string", "maxLength": 128 },
+        "listingTitle": { "type": "string", "maxLength": 160 },
+        "openedByUid": { "type": "string", "maxLength": 128 },
+        "openedByName": { "type": "string", "maxLength": 120 },
+        "openedByPhone": { "type": "string", "maxLength": 40 },
+        "reason": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Open", "Under Review", "Resolved"] },
+        "resolutionNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingTitle", "openedByUid", "openedByName", "openedByPhone", "reason", "details", "status", "resolutionNote", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Referral invite tracking and YasheikhExpress Token reward log.",
+      "type": "object",
+      "properties": {
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "referrerUid": { "type": "string", "maxLength": 128 },
+        "referrerName": { "type": "string", "maxLength": 120 },
+        "referredUid": { "type": "string", "maxLength": 128 },
+        "referredName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Joined", "Deal Closed"] },
+        "rewardTokens": { "type": "number" },
+        "rewarded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referralCode", "referrerUid", "referrerName", "referredUid", "referredName", "status", "rewardTokens", "rewarded", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Publicly readable marketplace listings; Admin-only writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserRegistration" },
+      "description": "User registration records isolated to owner and Admin."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentNotice" },
+      "description": "Payment notices isolated to payer owner and Admin."
+    },
+    "/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/AgentApplication" },
+      "description": "Agent applications isolated to applicant owner and Admin."
+    },
+    "/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat Admin bubble messages scoped to sessionUid and Admin."
+    },
+    "/tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/TokenRecord" },
+      "description": "Issued YasheikhExpress Token log; Admin-only writes."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/FavoriteRecord" },
+      "description": "Saved listing bookmarks isolated to owner and Admin."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/InquiryRecord" },
+      "description": "Listing inquiries accessible to buyer owner, assigned agent, and Admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Admin role records."
+    },
+    "/approvedAgents/{agentUid}": {
+      "schema": { "$ref": "#/entities/ApprovedAgent" },
+      "description": "Admin-managed RBAC table of accepted agents."
+    },
+    "/agentChats/{messageId}": {
+      "schema": { "$ref": "#/entities/AgentChatMessage" },
+      "description": "Client-Agent chat messages readable by client, agent, and Admin."
+    },
+    "/agentActivities/{activityId}": {
+      "schema": { "$ref": "#/entities/AgentActivity" },
+      "description": "Immutable agent activity audit feed visible to the agent and Admin."
+    },
+    "/listingDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/ListingDocument" },
+      "description": "Private title documents restricted to uploading agent and Admin."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/PriceOffer" },
+      "description": "Formal price offers scoped to buyer, assigned agent, and Admin."
+    },
+    "/agreements/{agreementId}": {
+      "schema": { "$ref": "#/entities/AgreementRecord" },
+      "description": "Saved tenancy/sale agreements restricted to creator and Admin."
+    },
+    "/commissionPayouts/{payoutId}": {
+      "schema": { "$ref": "#/entities/CommissionPayout" },
+      "description": "Agent commission payout records restricted to agent and Admin."
+    },
+    "/ownerSubmissions/{subId}": {
+      "schema": { "$ref": "#/entities/OwnerSubmission" },
+      "description": "Homeowner and seller property drafts scoped to owner and Admin."
+    },
+    "/dealMilestones/{dealId}": {
+      "schema": { "$ref": "#/entities/DealMilestone" },
+      "description": "Deal escrow milestones scoped to buyer, assigned agent, and Admin."
+    },
+    "/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/DisputeTicket" },
+      "description": "Dispute tickets scoped to opener and Admin."
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "Referral invite records scoped to referrer, referred user, and Admin."
+    }
+  }
+}

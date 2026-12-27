@@ -1,0 +1,6 @@
+{
+  "name": "Yasheikh Express Online Marketplace",
+  "description": "Maiduguri & Borno State online marketplace for real estate, land, rentals, vehicles, electronics, AI tools, interactive Google Maps, and Google Workspace integration.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
